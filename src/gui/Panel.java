@@ -47,7 +47,7 @@ public class Panel extends JPanel {
                         stateController++;
                     } else {
                         line.b = new Point(e.getX(), e.getY());
-                        stateController++;
+                        stateController = 0;
                     }
                 } else if (typeController == 3) {
                     if (stateController == 0) {
@@ -56,7 +56,7 @@ public class Panel extends JPanel {
                         stateController++;
                     } else {
                         rect.b = new Point(e.getX(), e.getY());
-                        stateController++;
+                        stateController = 0;
                     }
                 } else if (typeController == 4) {
                     if (stateController == 0) {
@@ -70,7 +70,7 @@ public class Panel extends JPanel {
 
                     } else if (stateController == 2) {
                         triang.c = new Point(e.getX(), e.getY());
-                        stateController++;
+                        stateController = 0;
                     }
                 } else if (typeController == 5) {
                     if (stateController == 0) {
@@ -87,7 +87,7 @@ public class Panel extends JPanel {
                         stateController++;
                     } else {
                         quadri.d = new Point(e.getX(), e.getY());
-                        stateController++;
+                        stateController = 0;
                     }
                 }
                 repaint();
@@ -153,8 +153,8 @@ public class Panel extends JPanel {
     }
 
     @Override
-    public void paint(Graphics g) {
-        super.paint(g);
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
         /// paint point
         g.fillOval((int) point.x - 1, (int) point.y - 1, 3, 3);
 
@@ -176,24 +176,5 @@ public class Panel extends JPanel {
         g.drawPolygon(new int[] { (int) quadri.a.x, (int) quadri.b.x, (int) quadri.c.x, (int) quadri.d.x },
                 new int[] { (int) quadri.a.y, (int) quadri.b.y, (int) quadri.c.y, (int) quadri.d.y }, 4);
 
-        /// reset line controller
-        if (typeController == 1 && stateController == 2) {
-            stateController = 0;
-        }
-
-        /// reset rectangle controller
-        if (typeController == 3 && stateController == 2) {
-            stateController = 0;
-        }
-
-        /// reset triangle controller
-        if (typeController == 4 && stateController == 3) {
-            stateController = 0;
-        }
-
-        /// reset quadrilateral controller
-        if (typeController == 5 && stateController == 4) {
-            stateController = 0;
-        }
     }
 }
