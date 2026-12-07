@@ -165,8 +165,13 @@ public class Panel extends JPanel {
         g.drawOval((int) (circ.a.x - circ.radius), (int) (circ.a.y - circ.radius), (int) (circ.radius * 2),
                 (int) (circ.radius * 2));
 
-        /// paint rectangle
-        g.drawRect((int) rect.a.x, (int) rect.a.y, (int) (rect.b.x - rect.a.x), (int) (rect.b.y - rect.a.y));
+        /// paint rectangle (normalize the origin to the top-left corner so
+        /// dragging right-to-left or bottom-to-top still draws the shape)
+        int rectX = (int) Math.min(rect.a.x, rect.b.x);
+        int rectY = (int) Math.min(rect.a.y, rect.b.y);
+        int rectWidth = (int) Math.abs(rect.b.x - rect.a.x);
+        int rectHeight = (int) Math.abs(rect.b.y - rect.a.y);
+        g.drawRect(rectX, rectY, rectWidth, rectHeight);
 
         /// paint triangle
         g.drawPolygon(new int[] { (int) triang.a.x, (int) triang.b.x, (int) triang.c.x },
